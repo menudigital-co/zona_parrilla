@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zona Parrilla | Menú Digital</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Pantalla de bienvenida rápida (2.2s) -->
+  <div id="splash-screen" class="splash">
+    <div class="splash-box">
+      <span class="splash-tag">🔥 FAST FOOD & DRINKS • EST 2020 🔥</span>
+      <h1 class="splash-logo">Zona <span>PARRILLA</span></h1>
+      <p class="splash-slogan">SABOR ÚNICO, HECHO A LA PARRILLA</p>
+      <div class="splash-bar"><div class="splash-progress"></div></div>
+      <button id="btn-saltar-intro" class="btn-outline-sm">Entrar al Menú</button>
+    </div>
+  </div>
+
+  <!-- Encabezado y Banner Familia de Sabor -->
+  <header class="topbar">
+    <div class="brand-row">
+      <div>
+        <h2>Zona <span>PARRILLA</span></h2>
+        <small>Fast Food & Drinks • Est 2020</small>
+      </div>
+      <span class="badge-live">● Abierto</span>
+    </div>
+    <div class="welcome-card">
+      <strong>¡Bienvenidos a Zona Parrilla!</strong>
+      <p>Gracias por visitarnos y ser parte de nuestra <span>Familia de Sabor</span>. Disfruta nuestro menú preparado con el mejor sabor a la parrilla.</p>
+    </div>
+    <input type="search" id="buscador" class="search-input" placeholder="🔍 Buscar hamburguesa, salchipapa, asado..." />
+  </header>
+
+  <!-- Barra de Categorías -->
+  <nav id="categorias-nav" class="cat-nav"></nav>
+
+  <!-- Contenedor de Platos -->
+  <main id="menu-contenedor" class="menu-grid"></main>
+
+  <!-- Botón Flotante del Carrito -->
+  <button id="btn-ver-carrito" class="cart-fab hidden">
+    <span>🛒 Ver Pedido (<strong id="cart-count">0</strong>)</span>
+    <span id="cart-total-fab">$0</span>
+  </button>
+
+  <!-- Modal del Carrito y Envío a WhatsApp -->
+  <div id="modal-carrito" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Tu Pedido</h3>
+        <button id="btn-cerrar-modal" class="close-btn">✕</button>
+      </div>
+
+      <div id="lista-carrito" class="cart-items"></div>
+
+      <div class="cart-summary">
+        <span>Total a pagar:</span>
+        <strong id="cart-total-modal">$0</strong>
+      </div>
+
+      <!-- Selector: Estoy en el local vs Domicilio -->
+      <div class="tipo-pedido">
+        <button type="button" class="tipo-btn active" data-tipo="local">🍽️ Estoy en el local</button>
+        <button type="button" class="tipo-btn" data-tipo="domicilio">🛵 Domicilio</button>
+      </div>
+
+      <form id="form-pedido" class="order-form">
+        <input type="text" id="cliente-nombre" placeholder="Tu nombre *" required />
+        <input type="tel" id="cliente-celular" placeholder="Tu WhatsApp (Ej: 3001234567) *" required />
+
+        <!-- Campos dinámicos según tipo -->
+        <div id="campos-local">
+          <input type="text" id="numero-mesa" placeholder="Número de mesa (Ej: Mesa 4) *" required />
+        </div>
+        <div id="campos-domicilio" class="hidden">
+          <input type="text" id="direccion-entrega" placeholder="Dirección completa y barrio *" />
+          <select id="metodo-pago">
+            <option value="Efectivo">Pago en Efectivo</option>
+            <option value="Nequi / Daviplata">Transferencia (Nequi / Daviplata)</option>
+          </select>
+        </div>
+
+        <textarea id="notas-pedido" rows="2" placeholder="Observaciones (sin cebolla, salsas aparte...)"></textarea>
+
+        <button type="submit" class="btn-whatsapp">📲 Enviar Pedido por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
