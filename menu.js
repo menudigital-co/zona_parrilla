@@ -3,8 +3,8 @@
 // =========================================================
 const CONFIG_RESTAURANTE = {
   nombre: "Zona Parrilla",
-  whatsappLocal: "573000000001",     // Número 1: Atención en mesa / caja
-  whatsappDomicilio: "573000000002"  // Número 2: Domicilios (en carta sale 573054430056)
+  whatsappLocal: "573023258624",     // Número 1: Atención en mesa / caja
+  whatsappDomicilio: "573023258624"  // Número 2: Domicilios (en carta sale 573054430056)
 };
 
 // =========================================================
