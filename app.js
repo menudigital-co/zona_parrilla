@@ -195,16 +195,20 @@ document.getElementById("form-pedido").addEventListener("submit", (e) => {
   const txtAgotado = encodeURIComponent(`¡Hola ${nombre}! De *${CONFIG_RESTAURANTE.nombre}*: uno de los platos de tu pedido ya se agotó por hoy. ¿Deseas cambiarlo?`);
   const txtCerrado = encodeURIComponent(`¡Hola ${nombre}! Gracias por escribir a *${CONFIG_RESTAURANTE.nombre}*. En este momento ya cerramos cocina y no estamos tomando más pedidos.`);
 
+   const tituloTipo = tipoPedido === "domicilio"
+    ? "🛵 *PEDIDO A DOMICILIO - " + CONFIG_RESTAURANTE.nombre.toUpperCase() + "*"
+    : "🍽️ *PEDIDO EN MESA - " + CONFIG_RESTAURANTE.nombre.toUpperCase() + "*";
+
   const mensaje =
-    `🔥 *NUEVO PEDIDO - ${CONFIG_RESTAURANTE.nombre.toUpperCase()}*\n\n` +
+    tituloTipo + "\n\n" +
     `👤 *Cliente:* ${nombre}\n` +
     `📱 *WhatsApp:* +${celCliente}\n` +
     `${infoEntrega}\n\n` +
     `🧾 *DETALLE DEL PEDIDO:*\n${detallePlatos}\n\n` +
     `💰 *TOTAL:* ${formatoCOP(total)}\n` +
     (notas ? `📝 *Notas:* ${notas}\n` : "") +
-        `\n━━━━━━━━━━━━━━\n⚡ *RESPUESTA RÁPIDA AL CLIENTE:*\n` +
-           "✅ Confirmar:\nhttps://wa." + "me/" + celCliente + "?text=" + txtOk + "\n\n" +
+    `\n━━━━━━━━━━━━━━\n⚡ *RESPUESTA RÁPIDA AL CLIENTE:*\n` +
+    "✅ Confirmar:\nhttps://wa." + "me/" + celCliente + "?text=" + txtOk + "\n\n" +
     "❌ Plato agotado:\nhttps://wa." + "me/" + celCliente + "?text=" + txtAgotado + "\n\n" +
     "🔒 Cocina cerrada:\nhttps://wa." + "me/" + celCliente + "?text=" + txtCerrado;
 
