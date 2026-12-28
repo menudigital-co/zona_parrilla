@@ -217,3 +217,12 @@ document.getElementById("form-pedido").addEventListener("submit", (e) => {
 // Inicializar vista
 renderCategorias();
 renderMenu();
+// 7. Detectar número de mesa automático desde el QR (?mesa=X)
+const paramsURL = new URLSearchParams(window.location.search);
+const mesaQR = paramsURL.get("mesa");
+if (mesaQR) {
+  const inputMesa = document.getElementById("numero-mesa");
+  if (inputMesa) inputMesa.value = "Mesa " + mesaQR;
+}
+
+
